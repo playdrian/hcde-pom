@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f1e8">
+    <title>Pomodoro Counter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app" aria-labelledby="app-title">
+      <section class="timer-shell">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Focus session</p>
+            <h1 id="app-title">Pomodoro Counter</h1>
+          </div>
+          <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+            <span aria-hidden="true">◐</span>
+          </button>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Timer mode">
+          <button class="tab is-active" type="button" data-mode="focus" role="tab" aria-selected="true">Focus</button>
+          <button class="tab" type="button" data-mode="short" role="tab" aria-selected="false">Short break</button>
+          <button class="tab" type="button" data-mode="long" role="tab" aria-selected="false">Long break</button>
+        </div>
+
+        <div class="timer-card" aria-live="polite">
+          <svg class="progress" viewBox="0 0 220 220" role="img" aria-label="Timer progress">
+            <circle class="progress-track" cx="110" cy="110" r="96"></circle>
+            <circle class="progress-value" id="progressValue" cx="110" cy="110" r="96"></circle>
+          </svg>
+          <div class="timer-face">
+            <p class="mode-label" id="modeLabel">Focus</p>
+            <p class="time" id="timeDisplay">25:00</p>
+            <p class="session-count" id="sessionCount">0 focus rounds completed</p>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="Timer controls">
+          <button class="control-button primary" id="startPause" type="button">Start</button>
+          <button class="control-button" id="resetTimer" type="button">Reset</button>
+          <button class="control-button" id="skipTimer" type="button">Skip</button>
+        </div>
+      </section>
+
+      <aside class="settings-panel" aria-label="Timer settings">
+        <div class="panel-header">
+          <h2>Settings</h2>
+          <button class="text-button" id="resetStats" type="button">Clear count</button>
+        </div>
+
+        <form class="settings-grid" id="settingsForm">
+          <label class="field">
+            <span>Focus</span>
+            <input id="focusMinutes" name="focus" type="number" min="1" max="120" step="1" value="25">
+          </label>
+          <label class="field">
+            <span>Short break</span>
+            <input id="shortMinutes" name="short" type="number" min="1" max="60" step="1" value="5">
+          </label>
+          <label class="field">
+            <span>Long break</span>
+            <input id="longMinutes" name="long" type="number" min="1" max="90" step="1" value="15">
+          </label>
+          <label class="field">
+            <span>Rounds before long break</span>
+            <input id="roundsBeforeLong" name="rounds" type="number" min="1" max="12" step="1" value="4">
+          </label>
+        </form>
+
+        <label class="toggle-row">
+          <span>
+            <strong>Auto-start next timer</strong>
+            <small>Move through focus and breaks without another click.</small>
+          </span>
+          <input id="autoStart" type="checkbox">
+        </label>
+
+        <div class="summary">
+          <div>
+            <span class="summary-value" id="todayMinutes">0</span>
+            <span class="summary-label">minutes focused</span>
+          </div>
+          <div>
+            <span class="summary-value" id="nextMode">Short</span>
+            <span class="summary-label">next break</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
